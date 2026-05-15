@@ -41,17 +41,39 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   const { body, headers, ...rest } = init;
   const includeJson = body !== undefined;
 
-  const res = await fetch(url, {
-    ...rest,
-    body,
-    headers: buildHeaders(headers, includeJson),
-    cache: "no-store",
-  });
+  const h = buildHeaders(headers, includeJson);
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("admin_token");
+    if (token) h.set("Authorization", `Bearer ${token}`);
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      ...rest,
+      body,
+      headers: h,
+      cache: "no-store",
+    });
+  } catch {
+    throw new ApiError(
+      "Cannot reach the API. Start Docker Desktop, then run: cd ~/phone-repair-booking-platform && docker compose up -d",
+      0,
+      null,
+    );
+  }
 
   const payload = await parseJsonSafe(res);
 
   if (!res.ok) {
     let msg = "Request failed";
+    if (res.status === 404) {
+      msg =
+        "API route not found. Restart npm run dev (after next.config change) and start Docker on port 8080.";
+    } else if (res.status === 502 || res.status === 503 || res.status === 504) {
+      msg =
+        "Backend is not running. Open Docker Desktop, then: docker compose up -d (in phone-repair-booking-platform).";
+    }
     if (typeof payload === "object" && payload !== null) {
       const p = payload as { message?: unknown; errors?: Record<string, string[] | string> };
       if (p.errors && typeof p.errors === "object") {

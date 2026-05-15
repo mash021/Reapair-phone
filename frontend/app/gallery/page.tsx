@@ -89,7 +89,10 @@ export default async function GalleryPage() {
   return (
     <div className="mx-auto max-w-5xl p-8">
       <h1 className="font-display text-3xl font-semibold tracking-tight text-brand-ink">Gallery</h1>
-      <p className="mt-2 text-sm text-neutral-600">Items from the API.</p>
+      <p className="mt-2 max-w-2xl text-sm text-neutral-600">
+        Recent phone repairs across popular models — screens, batteries, charging ports, cameras, and
+        water-damage work.
+      </p>
 
       {items.length === 0 ? (
         <p className="mt-8 text-sm text-neutral-500">No gallery items yet.</p>
@@ -117,11 +120,13 @@ export default async function GalleryPage() {
                 )}
               </div>
               <div className="p-4">
-                <p className="font-medium">{item.title}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-brand">
+                  {item.category}
+                </p>
+                <p className="mt-1 font-medium text-brand-ink">{item.title}</p>
                 {item.description ? (
-                  <p className="mt-1 text-sm text-neutral-600">{item.description}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-600">{item.description}</p>
                 ) : null}
-                <p className="mt-2 text-xs uppercase tracking-wide text-neutral-400">{item.category}</p>
               </div>
             </li>
           ))}

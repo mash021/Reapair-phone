@@ -42,18 +42,7 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        if (Schema::hasTable('gallery_items') && DB::table('gallery_items')->count() === 0) {
-            DB::table('gallery_items')->insert([
-                [
-                    'title' => 'Before / after — cracked iPhone',
-                    'description' => 'Example repair outcome.',
-                    'image_url' => 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80',
-                    'category' => 'Display',
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-            ]);
-        }
+        $this->call(GallerySeeder::class);
 
         if (Schema::hasTable('faqs') && DB::table('faqs')->count() === 0) {
             DB::table('faqs')->insert([

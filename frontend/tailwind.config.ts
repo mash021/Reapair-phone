@@ -24,7 +24,7 @@ export default {
       },
       boxShadow: {
         soft: "0 4px 24px rgba(9, 20, 19, 0.06)",
-        card: "0 8px 32px rgba(40, 90, 72, 0.08), 0 1px 0 rgba(255,255,255,0.6) inset",
+        card: "0 8px 32px rgba(40, 90, 72, 0.08), 0 1px 0 rgba(255, 255, 255, 0.6) inset",
         lift: "0 16px 48px rgba(40, 90, 72, 0.12)",
       },
       colors: {

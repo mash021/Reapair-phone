@@ -27,7 +27,22 @@ export function BookingSection() {
   }, []);
 
   if (err) {
-    return <p className="mt-4 text-sm text-red-600">{err}</p>;
+    return (
+      <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+        <p className="font-semibold">Services could not be loaded</p>
+        <p className="mt-2">{err}</p>
+        <ol className="mt-3 list-decimal space-y-1 pl-5 text-red-900/90">
+          <li>Open Docker Desktop and wait until it is running.</li>
+          <li>
+            In Terminal:{" "}
+            <code className="rounded bg-white/80 px-1.5 py-0.5 text-xs">
+              cd ~/phone-repair-booking-platform && docker compose up -d
+            </code>
+          </li>
+          <li>Hard-refresh this page (Cmd+Shift+R).</li>
+        </ol>
+      </div>
+    );
   }
   if (rows === null) {
     return <p className="mt-4 text-sm text-neutral-500">Loading services…</p>;

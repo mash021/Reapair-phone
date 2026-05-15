@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
+import { AdminDashboard } from "./AdminDashboard";
+
+export const metadata: Metadata = {
+  title: "Admin dashboard",
+};
+
 export default function AdminDashboardPage() {
-  return (
-    <div className="p-8">
-      <h1 className="text-xl font-semibold">Admin · Dashboard</h1>
-    </div>
-  );
+  return <AdminDashboard />;
 }
