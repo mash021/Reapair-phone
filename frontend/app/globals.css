@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Palette: Color Hunt — https://colorhunt.co/palette/091413285a48408a71b0e4cc
+  #091413 ink | #285A48 deep | #408A71 brand | #B0E4CC mint
+*/
+:root {
+  --color-brand-ink: #091413;
+  --color-brand-deep: #285a48;
+  --color-brand: #408a71;
+  --color-brand-mint: #b0e4cc;
+  /* Slightly warmer “paper” surface for a more premium feel */
+  --background: #f2f8f5;
+  --foreground: #091413;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #091413;
+    --foreground: #b0e4cc;
+  }
+}
+
+/* Do not set body { background/color } here — layout uses Tailwind + CSS variables. */
